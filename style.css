@@ -1,0 +1,220 @@
+/* RESET GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Times New Roman', Times, serif;
+    /* Fondo base oscuro místico */
+    background-color: #0b0713; 
+    color: #f5f2fa; /* Blanco lavanda suave */
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* EFECTO DE NEBLINA DEGRADADA PÚRPURA */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Luces violetas y púrpuras difuminadas en el fondo */
+    background: 
+        radial-gradient(circle at 50% 20%, rgba(74, 32, 102, 0.45) 0%, transparent 55%),
+        radial-gradient(circle at 10% 60%, rgba(41, 14, 64, 0.5) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(90, 34, 110, 0.35) 0%, transparent 60%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* SÍMBOLO OM GIGANTE (Fijo en la parte media derecha) */
+.om-floating {
+    position: fixed;
+    right: -5%; /* Sobresale un poco por lo gigante que es */
+    top: 55%;
+    transform: translateY(-50%) rotate(0deg); /* El JS alterará la rotación */
+    font-size: 18rem; /* Tamaño ultra gigante estilo marca de agua */
+    color: rgba(186, 150, 219, 0.04); /* El JS alterará la opacidad */
+    z-index: 100;
+    pointer-events: none;
+    font-weight: normal;
+    transition: transform 0.1s ease-out, color 0.2s ease-out;
+    will-change: transform, color;
+}
+
+/* SECCIÓN 1: BIENVENIDA */
+.hero-section {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+/* Línea divisoria estilo altar */
+.hero-section::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #ba96db, transparent);
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+    color: #ffffff;
+    text-shadow: 0px 0px 15px rgba(186, 150, 219, 0.3);
+}
+
+.hero-content .subtitle {
+    font-size: 1.5rem;
+    font-style: italic;
+    margin-bottom: 40px;
+    color: #d1c4e9;
+    letter-spacing: 1px;
+}
+
+.scroll-btn {
+    display: inline-block;
+    padding: 12px 35px;
+    color: #ba96db;
+    text-decoration: none;
+    border: 1px solid #ba96db;
+    background: rgba(11, 7, 19, 0.6);
+    transition: all 0.4s ease;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.scroll-btn:hover {
+    background: #ba96db;
+    color: #0b0713;
+    box-shadow: 0 0 20px rgba(186, 150, 219, 0.5);
+}
+
+/* SECCIÓN SERVICIOS */
+.services-section {
+    min-height: 100vh;
+    width: 100%;
+    padding: 80px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.services-container {
+    width: 100%;
+    max-width: 600px;
+}
+
+/* Evitar selección de texto */
+.no-select {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: #ffffff;
+    text-shadow: 0px 0px 10px rgba(186, 150, 219, 0.2);
+}
+
+.line-separator {
+    width: 80px;
+    height: 1px;
+    background-color: #ba96db;
+    margin: 0 auto 50px auto;
+}
+
+/* LISTA DE SERVICIOS */
+.services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.service-item {
+    border-bottom: 1px dashed rgba(186, 150, 219, 0.2);
+    padding-bottom: 20px;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.service-item:hover {
+    transform: translateX(5px);
+}
+
+.service-item:last-child {
+    border-bottom: none;
+}
+
+.service-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+}
+
+.service-header h3 {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ba96db;
+    white-space: nowrap;
+}
+
+.description {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: #e1d7f0;
+}
+
+.duration {
+    display: inline-block;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: #b39ddb;
+    margin-top: 6px;
+}
+
+/* ADAPTACIÓN PARA MÓVILES */
+@media (max-width: 768px) {
+    .om-floating {
+        font-size: 11rem;
+        right: -10%;
+        top: 60%;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 2.8rem;
+    }
+    .service-header {
+        flex-direction: column;
+        gap: 4px;
+    }
+}

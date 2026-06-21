@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Tarot - Lecturas</title>
+    <!-- Conectamos el archivo CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ELEMENTO INTERACTIVO (Símbolo Om) -->
+    <div class="om-floating" id="omSymbol">ॐ</div>
+
+    <!-- SECCIÓN 1: BIENVENIDA -->
+    <header class="hero-section">
+        <div class="hero-content">
+            <h1>Portal de Tarot</h1>
+            <p class="subtitle">Es hora de que te encamines</p>
+            <a href="#menu-tarot" class="scroll-btn">Ver lecturas</a>
+        </div>
+    </header>
+
+    <!-- SECCIÓN 2: MENÚ DE SERVICIOS -->
+    <main id="menu-tarot" class="services-section">
+        <div class="services-container no-select">
+            <h2 class="section-title">Mis Lecturas</h2>
+            <div class="line-separator"></div>
+            
+            <div class="services-list">
+                <!-- Servicio 1 -->
+                <div class="service-item" onclick="seleccionarServicio('Lectura Común')">
+                    <div class="service-header">
+                        <h3>1. Lectura Común</h3>
+                        <span class="price">$15.000 COP</span>
+                    </div>
+                    <p class="description">Una pregunta concreta • Tres cartas en mesa • Sí o No y consejos clave.</p>
+                    <span class="duration">⏱ Duración: 10 - 15 minutos</span>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="service-item" onclick="seleccionarServicio('Porvenir General')">
+                    <div class="service-header">
+                        <h3>2. Porvenir General</h3>
+                        <span class="price">$15.000 COP</span>
+                    </div>
+                    <p class="description">Cinco cartas. Una mirada panorámica a tus energías actuales y caminos próximos.</p>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="service-item" onclick="seleccionarServicio('Lectura del Amor')">
+                    <div class="service-header">
+                        <h3>3. Lectura del Amor</h3>
+                        <span class="price">$15.000 COP</span>
+                    </div>
+                    <p class="description">Análisis enfocado: Tú, él / ella, y la dirección o enfoque real de la relación.</p>
+                </div>
+
+                <!-- Servicio 4 -->
+                <div class="service-item" onclick="seleccionarServicio('Lectura del Dinero')">
+                    <div class="service-header">
+                        <h3>4. Lectura del Dinero</h3>
+                        <span class="price">$15.000 COP</span>
+                    </div>
+                    <p class="description">Tu situación financiera actual y cómo se conducen las energías de la abundancia a tu alrededor.</p>
+                </div>
+
+                <!-- Servicio 5 -->
+                <div class="service-item" onclick="seleccionarServicio('Cruz de Mandrágora')">
+                    <div class="service-header">
+                        <h3>5. Cruz de Mandrágora</h3>
+                        <span class="price">$25.000 COP</span>
+                    </div>
+                    <p class="description">Lectura especial y profunda. Ideal para consultar información oculta y bloqueos del camino.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Conectamos el archivo JavaScript justo antes de cerrar el cuerpo -->
+    <script src="script.js"></script>
+</body>
+</html>
